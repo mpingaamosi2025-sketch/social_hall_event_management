@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172554">
+    <meta name="description" content="SHEMS administration dashboard prototype">
+    <title>Dashboard | SHEMS</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script type="module" src="../js/admin/dashboard.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="mobile-scrim" data-close-drawer hidden></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" data-page="Dashboard" aria-label="SHEMS Dashboard">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-copy"><strong>SHEMS</strong><small>Event management</small></span>
+        </a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="primary-nav">
+          <button class="nav-item active" type="button" data-page="Dashboard" aria-current="page"><span class="nav-icon" data-icon="dashboard"></span><span class="nav-label">Dashboard</span></button>
+          <button class="nav-item" type="button" data-page="Social Halls"><span class="nav-icon" data-icon="building"></span><span class="nav-label">Social Halls</span></button>
+          <button class="nav-item" type="button" data-page="Reservations"><span class="nav-icon" data-icon="calendar"></span><span class="nav-label">Reservations</span></button>
+          <button class="nav-item" type="button" data-page="Events Management"><span class="nav-icon" data-icon="sparkles"></span><span class="nav-label">Events Management</span></button>
+          <button class="nav-item" type="button" data-page="Customers"><span class="nav-icon" data-icon="users"></span><span class="nav-label">Customers</span></button>
+          <button class="nav-item" type="button" data-page="Payments &amp; Transactions"><span class="nav-icon" data-icon="wallet"></span><span class="nav-label">Payments &amp; Transactions</span></button>
+          <button class="nav-item" type="button" data-page="Reports &amp; Analytics"><span class="nav-icon" data-icon="chart"></span><span class="nav-label">Reports &amp; Analytics</span></button>
+          <button class="nav-item" type="button" data-page="Staff &amp; Users"><span class="nav-icon" data-icon="user-group"></span><span class="nav-label">Staff &amp; Users</span></button>
+        </nav>
+        <div class="nav-caption nav-caption-bottom">PREFERENCES</div>
+        <nav class="primary-nav">
+          <button class="nav-item" type="button" data-page="Settings"><span class="nav-icon" data-icon="settings"></span><span class="nav-label">Settings</span></button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="help-icon" aria-hidden="true">?</div>
+          <div class="help-copy"><strong>Need a hand?</strong><small>Contact your system administrator</small></div>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <button class="icon-button sidebar-toggle" type="button" aria-label="Collapse navigation" aria-expanded="true" data-toggle-sidebar><span data-icon="menu"></span></button>
+          <div class="page-heading">
+            <h1 id="page-title">Dashboard</h1>
+            <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-separator">/</span><strong id="breadcrumb-current">Dashboard</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <label class="global-search">
+              <span data-icon="search" aria-hidden="true"></span>
+              <input id="global-search" type="search" placeholder="Search anything..." autocomplete="off" aria-label="Search sample records">
+              <kbd>⌘ K</kbd>
+              <div class="search-results" id="search-results" role="status" hidden></div>
+            </label>
+            <div class="menu-anchor">
+              <button class="icon-button notification-button" type="button" aria-label="Notifications, 3 unread" aria-expanded="false" data-menu-trigger="notifications">
+                <span data-icon="bell"></span><i class="unread-dot"></i>
+              </button>
+              <section class="popover notification-popover" data-menu="notifications" hidden aria-label="Notifications">
+                <div class="popover-heading"><strong>Notifications</strong><span class="unread-label">3 new</span></div>
+                <div class="notification-row"><span class="notification-bullet blue"></span><div><strong>New reservation request</strong><small>Serena M. · 12 minutes ago</small></div></div>
+                <div class="notification-row"><span class="notification-bullet green"></span><div><strong>Payment recorded</strong><small>TZS 850,000 · 1 hour ago</small></div></div>
+                <div class="notification-row"><span class="notification-bullet amber"></span><div><strong>Hall maintenance reminder</strong><small>Garden Pavilion · Yesterday</small></div></div>
+              </section>
+            </div>
+            <div class="profile-anchor menu-anchor">
+              <button class="profile-trigger" type="button" aria-expanded="false" data-menu-trigger="profile">
+                <span class="avatar">JM</span><span class="profile-details"><strong>James Mwakalinga</strong><small>Administrator</small></span><span class="chevron" data-icon="chevron-down"></span>
+              </button>
+              <section class="popover profile-popover" data-menu="profile" hidden aria-label="Profile menu">
+                <div class="profile-menu-heading"><span class="avatar">JM</span><div><strong>James Mwakalinga</strong><small>Administrator</small></div></div>
+                <button type="button" data-prototype="Account settings">Account settings</button>
+                <button type="button" data-prototype="Logout">Log out <span class="prototype-tag">Prototype</span></button>
+              </section>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-content" id="dashboard-view">
+          <div class="welcome-row">
+            <div><h2>Good morning, James <span aria-hidden="true">☀️</span></h2><p>Here’s what’s happening across your social halls today.</p></div>
+            <div class="demo-badge"><span></span> Sample data · Demo environment</div>
+          </div>
+
+          <section class="filter-bar" aria-label="Dashboard filters">
+            <div class="filter-title"><span data-icon="filter"></span><strong>Overview</strong></div>
+            <label class="filter-control"><span>Date range</span><div class="date-inputs"><input id="date-from" type="date" aria-label="Start date"><span>–</span><input id="date-to" type="date" aria-label="End date"></div></label>
+            <label class="filter-control"><span>Social hall</span><select id="hall-filter" aria-label="Filter by social hall"><option value="all">All Halls</option></select></label>
+            <button type="button" class="reset-filter" id="reset-filters">Reset filters</button>
+          </section>
+
+          <section class="stats-grid" id="stats-grid" aria-label="Dashboard statistics"></section>
+
+          <section class="content-grid availability-grid">
+            <article class="card availability-card">
+              <div class="card-header">
+                <div><div class="eyebrow">OPERATIONS</div><h2>Hall availability</h2><p id="availability-context">Live status for the selected date</p></div>
+                <button class="text-action" type="button" data-page="Social Halls">View all halls <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="availability-legend" aria-label="Hall status legend">
+                <span><i class="status-dot available"></i>Available</span><span><i class="status-dot occupied"></i>Occupied</span><span><i class="status-dot preparation"></i>Preparation</span><span><i class="status-dot reserved"></i>Reserved</span><span><i class="status-dot maintenance"></i>Maintenance</span><span><i class="status-dot inactive"></i>Inactive</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table hall-table">
+                  <thead><tr><th>HALL</th><th>CAPACITY</th><th>STATUS</th><th>SCHEDULE</th><th></th></tr></thead>
+                  <tbody id="hall-table-body"></tbody>
+                </table>
+              </div>
+              <p class="schedule-note"><span data-icon="info"></span> Availability includes each hall’s scheduled event and preparation interval.</p>
+            </article>
+          </section>
+
+          <section class="content-grid analytics-grid">
+            <article class="card revenue-card">
+              <div class="card-header">
+                <div><div class="eyebrow">FINANCIAL OVERVIEW</div><h2>Revenue analytics</h2><p>Monthly revenue · TZS · Sample data</p></div>
+                <label class="select-wrap"><span class="sr-only">Revenue reporting period</span><select id="revenue-period"><option>This Month</option><option>Last Month</option><option>Last 6 Months</option><option>This Year</option><option>Custom Range</option></select></label>
+              </div>
+              <div class="revenue-summary"><strong id="revenue-total">TZS 0</strong><span class="trend-positive"><span aria-hidden="true">↗</span> Sample revenue</span></div>
+              <div class="chart-wrap"><svg id="revenue-chart" viewBox="0 0 760 240" role="img" aria-label="Sample monthly revenue chart" preserveAspectRatio="none"></svg></div>
+              <div class="chart-legend"><span><i></i>Revenue received</span><small>Illustrative figures only</small></div>
+            </article>
+            <article class="card activity-card">
+              <div class="card-header"><div><div class="eyebrow">LATEST UPDATES</div><h2>Recent activity</h2><p>Latest system events</p></div><button class="icon-button subtle-button" type="button" aria-label="More activity options" data-prototype="Activity options"><span data-icon="more"></span></button></div>
+              <div class="activity-list" id="activity-list"></div>
+              <button class="activity-footer" type="button" data-page="Reports &amp; Analytics">View activity log <span aria-hidden="true">→</span></button>
+            </article>
+          </section>
+
+          <section class="content-grid operations-grid">
+            <article class="card events-card">
+              <div class="card-header">
+                <div><div class="eyebrow">ON THE CALENDAR</div><h2>Upcoming events</h2><p>Confirmed events at your venues</p></div>
+                <button class="text-action" type="button" data-page="Events Management">View all events <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table events-table">
+                  <thead><tr><th>DATE</th><th>EVENT</th><th>HALL</th><th>CUSTOMER</th><th>TIME</th><th>STATUS</th></tr></thead>
+                  <tbody id="events-table-body"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="card approvals-card">
+              <div class="card-header"><div><div class="eyebrow">ACTION REQUIRED</div><h2>Pending approvals <span class="count-pill" id="pending-count">0</span></h2><p>Reservation requests awaiting review</p></div><button class="text-action" type="button" data-page="Reservations">View all <span aria-hidden="true">→</span></button></div>
+              <div class="approval-list" id="approval-list"></div>
+            </article>
+          </section>
+
+          <section class="card quick-actions-card">
+            <div class="card-header"><div><div class="eyebrow">GET THINGS DONE</div><h2>Quick actions</h2><p>Common administration tasks</p></div></div>
+            <div class="quick-actions">
+              <button type="button" data-quick-action="Add New Hall"><span class="quick-icon blue-bg" data-icon="building-plus"></span><span><strong>Add New Hall</strong><small>Register a social hall</small></span><span class="quick-arrow">→</span></button>
+              <button type="button" data-quick-action="New Reservation"><span class="quick-icon violet-bg" data-icon="calendar-plus"></span><span><strong>New Reservation</strong><small>Create a reservation</small></span><span class="quick-arrow">→</span></button>
+              <button type="button" data-quick-action="Add Customer"><span class="quick-icon green-bg" data-icon="user-plus"></span><span><strong>Add Customer</strong><small>Save customer details</small></span><span class="quick-arrow">→</span></button>
+              <button type="button" data-quick-action="Generate Report"><span class="quick-icon amber-bg" data-icon="file-chart"></span><span><strong>Generate Report</strong><small>Prepare a summary</small></span><span class="quick-arrow">→</span></button>
+            </div>
+          </section>
+          <footer class="page-footer"><span>© 2025 SHEMS · Social Hall Event Management System</span><span>Administration dashboard <i></i> Demo version 1.0</span></footer>
+        </main>
+        <main class="placeholder-view" id="placeholder-view" hidden>
+          <div class="placeholder-card"><span class="placeholder-icon" data-icon="layout"></span><div class="eyebrow">PROTOTYPE PLACEHOLDER</div><h2 id="placeholder-title"></h2><p>This section is represented as a navigation placeholder in the dashboard prototype. No records or backend actions are connected.</p><button class="primary-button" type="button" data-page="Dashboard">Return to dashboard</button></div>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="app-dialog" id="action-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="Close dialog"><span data-icon="close"></span></button></form>
+      <div id="dialog-content"></div>
+    </dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
