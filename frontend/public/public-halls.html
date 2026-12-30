@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102A43">
+    <meta name="description" content="Browse social halls and event spaces. Search venues by name, location, and guest capacity.">
+    <meta name="shems-api-base" content="http://localhost:8080/api">
+    <title>Our halls | SHEMS</title>
+    <link rel="stylesheet" href="../css/public.css">
+    <script type="module" src="../js/public/public-site.js?v=2"></script>
+  </head>
+  <body data-public-page="halls">
+    <div class="public-shell">
+      <header class="public-header"><div class="public-container public-header-inner">
+        <a class="public-brand" href="./index.html"><span class="public-brand-mark" aria-hidden="true">S</span><span class="public-brand-copy"><strong data-organization>SHEMS</strong><small>Social halls &amp; special occasions</small></span></a>
+        <button class="mobile-menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="public-navigation">☰</button>
+        <nav class="public-nav" id="public-navigation" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./public-halls.html" aria-current="page">Our halls</a><a href="./about.html">About</a><a href="./contact.html">Contact</a><a class="nav-cta" href="./public-booking.html">Book a hall</a></nav>
+      </div></header>
+      <main class="public-main">
+        <section class="listing-hero"><div class="public-container"><div class="eyebrow">OUR VENUES</div><h1>Find a hall for your occasion</h1><p>Compare locations, capacities, facilities, and rental information to find the right fit.</p></div></section>
+        <section class="public-container listing-body">
+          <div class="listing-toolbar" aria-label="Search and filter halls">
+            <label>Search halls<input id="hall-search" type="search" placeholder="Try a name, area or facility" autocomplete="off"></label>
+            <label>Guest capacity<select id="capacity-filter"><option value="all">Any capacity</option><option value="small">Up to 100 guests</option><option value="medium">101–300 guests</option><option value="large">More than 300 guests</option></select></label>
+            <label>Sort by<select id="sort-filter"><option value="name">Hall name</option><option value="capacity">Capacity: lowest first</option></select></label>
+          </div>
+          <p id="results-count" class="results-count" aria-live="polite">Loading halls…</p>
+          <div id="hall-results" class="status-message" aria-live="polite">Loading available halls…</div>
+        </section>
+      </main>
+      <footer class="public-footer"><div class="public-container public-footer-grid">
+        <div><a class="public-brand" href="./index.html"><span class="public-brand-mark" aria-hidden="true">S</span><span class="public-brand-copy"><strong data-organization>SHEMS</strong><small>Social Hall Event Management</small></span></a><p>Welcoming spaces for the occasions and gatherings that bring us together.</p></div>
+        <div><h2 class="footer-heading">Explore</h2><a href="./public-halls.html">Our halls</a><a href="./about.html">About us</a><a href="./public-booking.html">Make a reservation request</a></div>
+        <div><h2 class="footer-heading">Get in touch</h2><a data-contact-phone href="#">Contact phone</a><a data-contact-email href="#">Contact email</a><a href="./contact.html">Contact information</a></div>
+      </div><div class="footer-bottom"><div class="public-container footer-bottom-inner"><span>© <span data-year></span> <span data-organization>SHEMS</span>. All rights reserved.</span><span>Reservation requests are subject to confirmation.</span></div></div></footer>
+    </div>
+  </body>
+</html>

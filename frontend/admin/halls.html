@@ -3,14 +3,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#172554">
+    <meta name="theme-color" content="#102A43">
     <meta name="description" content="SHEMS Social Halls management listing">
     <title>Social Halls | SHEMS</title>
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/global.css">
-    <link rel="stylesheet" href="../css/admin.css">
-    <link rel="stylesheet" href="../css/responsive.css">
-    <link rel="stylesheet" href="../css/halls.css">
+    <link rel="stylesheet" href="../css/variables.css?v=4">
+    <link rel="stylesheet" href="../css/global.css?v=4">
+    <link rel="stylesheet" href="../css/admin.css?v=4">
+    <link rel="stylesheet" href="../css/responsive.css?v=4">
+    <link rel="stylesheet" href="../css/halls.css?v=4">
+    <script src="../js/admin/auth-gate.js"></script>
     <script type="module" src="../js/admin/halls.js"></script>
   </head>
   <body>
@@ -73,8 +74,8 @@
               </button>
               <section class="popover profile-popover" data-menu="profile" hidden aria-label="Profile menu">
                 <div class="profile-menu-heading"><span class="avatar">JM</span><div><strong>James Mwakalinga</strong><small>Administrator</small></div></div>
-                <button type="button" data-prototype="Account settings">Account settings</button>
-                <button type="button" data-prototype="Logout">Log out <span class="prototype-tag">Prototype</span></button>
+                <button type="button" data-api-settings>Workspace settings</button>
+                <button type="button" data-api-logout>Log out</button>
               </section>
             </div>
           </div>
@@ -135,7 +136,7 @@
           </section>
 
           <nav class="pagination" id="pagination" aria-label="Hall listing pagination"></nav>
-          <footer class="halls-footer"><span>© <span id="footer-year"></span> SHEMS · Social Hall Event Management System</span><span><i></i> Sample data environment</span></footer>
+          <footer class="halls-footer"><span>© <span id="footer-year"></span> SHEMS · Social Hall Event Management System</span><span><i></i> Live API data</span></footer>
         </main>
       </div>
     </div>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hall Details | SHEMS</title>
+    <link rel="stylesheet" href="../css/variables.css?v=4">
+    <link rel="stylesheet" href="../css/global.css?v=4">
+    <link rel="stylesheet" href="../css/admin.css?v=4">
+    <link rel="stylesheet" href="../css/responsive.css?v=4">
+    <link rel="stylesheet" href="../css/halls.css?v=4">
+    <link rel="stylesheet" href="../css/hall-details.css?v=4">
+    <script src="../js/admin/auth-gate.js"></script>
+    <script type="module" src="../js/admin/hall-details.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="mobile-scrim" data-close-drawer hidden></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="./dashboard.html"><span class="brand-mark">S</span><span class="brand-copy"><strong>SHEMS</strong><small>Event management</small></span></a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="primary-nav">
+          <button class="nav-item" type="button" data-nav-page="Dashboard"><span class="nav-icon" data-icon="dashboard"></span><span class="nav-label">Dashboard</span></button>
+          <button class="nav-item active" type="button" data-nav-page="Social Halls" aria-current="page"><span class="nav-icon" data-icon="building"></span><span class="nav-label">Social Halls</span></button>
+          <button class="nav-item" type="button" data-nav-page="Reservations"><span class="nav-icon" data-icon="calendar"></span><span class="nav-label">Reservations</span></button>
+          <button class="nav-item" type="button" data-nav-page="Events Management"><span class="nav-icon" data-icon="sparkles"></span><span class="nav-label">Events Management</span></button>
+          <button class="nav-item" type="button" data-nav-page="Customers"><span class="nav-icon" data-icon="users"></span><span class="nav-label">Customers</span></button>
+          <button class="nav-item" type="button" data-nav-page="Payments &amp; Transactions"><span class="nav-icon" data-icon="wallet"></span><span class="nav-label">Payments &amp; Transactions</span></button>
+          <button class="nav-item" type="button" data-nav-page="Reports &amp; Analytics"><span class="nav-icon" data-icon="chart"></span><span class="nav-label">Reports &amp; Analytics</span></button>
+          <button class="nav-item" type="button" data-nav-page="Staff &amp; Users"><span class="nav-icon" data-icon="user-group"></span><span class="nav-label">Staff &amp; Users</span></button>
+        </nav>
+        <div class="nav-caption nav-caption-bottom">PREFERENCES</div>
+        <nav class="primary-nav"><button class="nav-item" type="button" data-nav-page="Settings"><span class="nav-icon" data-icon="settings"></span><span class="nav-label">Settings</span></button></nav>
+      </aside>
+      <div class="main-shell">
+        <header class="topbar">
+          <button class="icon-button sidebar-toggle" type="button" aria-label="Toggle navigation" data-toggle-sidebar><span data-icon="menu"></span></button>
+          <div class="page-heading"><h1>Hall Details</h1><div class="breadcrumb"><a href="./dashboard.html">Workspace</a><span>/</span><a href="./halls.html">Social Halls</a><span>/</span><strong>Hall Details</strong></div></div>
+        </header>
+        <main class="hall-details-content" id="details-content"></main>
+      </div>
+    </div>
+    <dialog class="halls-dialog" id="details-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="Close dialog"><span data-icon="close"></span></button></form>
+      <div id="details-dialog-content"></div>
+    </dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102A43">
+    <meta name="description" content="Send a no-account-needed reservation request to SHEMS.">
+    <meta name="shems-api-base" content="http://localhost:8080/api">
+    <title>Reservation request | SHEMS</title>
+    <link rel="stylesheet" href="../css/public.css">
+    <script type="module" src="../js/public/public-site.js?v=2"></script>
+  </head>
+  <body data-public-page="booking">
+    <div class="public-shell">
+      <header class="public-header"><div class="public-container public-header-inner">
+        <a class="public-brand" href="./index.html"><span class="public-brand-mark" aria-hidden="true">S</span><span class="public-brand-copy"><strong data-organization>SHEMS</strong><small>Social halls &amp; special occasions</small></span></a>
+        <button class="mobile-menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="public-navigation">☰</button>
+        <nav class="public-nav" id="public-navigation" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./public-halls.html">Our halls</a><a href="./about.html">About</a><a href="./contact.html">Contact</a><a class="nav-cta" href="./public-booking.html" aria-current="page">Book a hall</a></nav>
+      </div></header>
+      <main class="public-main">
+        <section class="page-hero"><div class="public-container"><div class="eyebrow">LET'S PLAN TOGETHER</div><h1>Request a reservation</h1><p>Tell us a little about your event. You don’t need an account, and our team will follow up to review the request.</p></div></section>
+        <section class="public-container booking-layout">
+          <div class="booking-card"><h2>Event and contact details</h2><p>Fields marked required are needed to send your request.</p>
+            <form id="booking-form">
+              <div class="form-grid">
+                <div class="field"><label for="customer-name">Your full name *</label><input id="customer-name" name="customerName" maxlength="160" autocomplete="name" required></div>
+                <div class="field"><label for="customer-phone">Phone number *</label><input id="customer-phone" name="customerPhone" type="tel" maxlength="40" autocomplete="tel" placeholder="+255…" required></div>
+                <div class="field"><label for="customer-email">Email address</label><input id="customer-email" name="customerEmail" type="email" maxlength="254" autocomplete="email"></div>
+                <div class="field"><label for="hall-id">Social hall *</label><select id="hall-id" name="hallId" required><option value="">Loading available halls…</option></select></div>
+                <div class="field"><label for="event-name">Event name *</label><input id="event-name" name="eventName" maxlength="160" placeholder="e.g. Family celebration" required></div>
+                <div class="field"><label for="event-type">Event type *</label><select id="event-type" name="eventType" required><option value="">Choose event type</option><option>Wedding</option><option>Birthday</option><option>Conference</option><option>Community gathering</option><option>Family event</option><option>Other</option></select></div>
+                <div class="field"><label for="event-date">Event date *</label><input id="event-date" name="eventDate" type="date" required></div>
+                <div class="field"><label for="start-time">Start time *</label><input id="start-time" name="startTime" type="time" required></div>
+                <div class="field"><label for="end-time">End time *</label><input id="end-time" name="endTime" type="time" required></div>
+                <div class="field full"><label for="event-notes">Anything else we should know?</label><textarea id="event-notes" name="notes" maxlength="2000" placeholder="Share event details or questions (optional)"></textarea><span class="field-hint">Your contact details are used to follow up about this request.</span></div>
+              </div>
+              <p id="booking-error" class="form-error" role="alert" aria-live="polite"></p>
+              <div class="form-actions"><a class="button button-secondary" href="./public-halls.html">Browse halls</a><button class="button" type="submit" disabled>Send reservation request</button></div>
+            </form>
+          </div>
+          <aside class="booking-aside"><div class="eyebrow">WHAT HAPPENS NEXT</div><h3>Your request, reviewed by our team</h3><ul><li>We check the hall and time you selected.</li><li>Our team contacts you to discuss the details.</li><li>Your event is not booked until the team confirms it.</li></ul><p><strong>No account required.</strong> Submitting a request does not charge a payment or guarantee a booking.</p><p>Questions? <a data-contact-phone href="#">Contact our team</a>.</p></aside>
+        </section>
+      </main>
+      <footer class="public-footer"><div class="public-container public-footer-grid">
+        <div><a class="public-brand" href="./index.html"><span class="public-brand-mark" aria-hidden="true">S</span><span class="public-brand-copy"><strong data-organization>SHEMS</strong><small>Social Hall Event Management</small></span></a><p>Welcoming spaces for the occasions and gatherings that bring us together.</p></div>
+        <div><h2 class="footer-heading">Explore</h2><a href="./public-halls.html">Our halls</a><a href="./about.html">About us</a><a href="./public-booking.html">Make a reservation request</a></div>
+        <div><h2 class="footer-heading">Get in touch</h2><a data-contact-phone href="#">Contact phone</a><a data-contact-email href="#">Contact email</a><a href="./contact.html">Contact information</a></div>
+      </div><div class="footer-bottom"><div class="public-container footer-bottom-inner"><span>© <span data-year></span> <span data-organization>SHEMS</span>. All rights reserved.</span><span>Reservation requests are subject to confirmation.</span></div></div></footer>
+    </div>
+  </body>
+</html>

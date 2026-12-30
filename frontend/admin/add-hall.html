@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102A43">
+    <meta name="description" content="Register a social hall in SHEMS">
+    <title>Add New Social Hall | SHEMS</title>
+    <link rel="stylesheet" href="../css/variables.css?v=4">
+    <link rel="stylesheet" href="../css/global.css?v=4">
+    <link rel="stylesheet" href="../css/admin.css?v=4">
+    <link rel="stylesheet" href="../css/responsive.css?v=4">
+    <link rel="stylesheet" href="../css/halls.css?v=4">
+    <link rel="stylesheet" href="../css/add-hall.css?v=4">
+    <script src="../js/admin/auth-gate.js"></script>
+    <script type="module" src="../js/admin/add-hall.js?v=20261227"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="mobile-scrim" data-close-drawer hidden></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="./dashboard.html" aria-label="SHEMS Dashboard">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-copy"><strong>SHEMS</strong><small>Event management</small></span>
+        </a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="primary-nav">
+          <button class="nav-item" type="button" data-nav-page="Dashboard"><span class="nav-icon" data-icon="dashboard"></span><span class="nav-label">Dashboard</span></button>
+          <button class="nav-item active" type="button" data-nav-page="Social Halls" aria-current="page"><span class="nav-icon" data-icon="building"></span><span class="nav-label">Social Halls</span></button>
+          <button class="nav-item" type="button" data-nav-page="Reservations"><span class="nav-icon" data-icon="calendar"></span><span class="nav-label">Reservations</span></button>
+          <button class="nav-item" type="button" data-nav-page="Events Management"><span class="nav-icon" data-icon="sparkles"></span><span class="nav-label">Events Management</span></button>
+          <button class="nav-item" type="button" data-nav-page="Customers"><span class="nav-icon" data-icon="users"></span><span class="nav-label">Customers</span></button>
+          <button class="nav-item" type="button" data-nav-page="Payments &amp; Transactions"><span class="nav-icon" data-icon="wallet"></span><span class="nav-label">Payments &amp; Transactions</span></button>
+          <button class="nav-item" type="button" data-nav-page="Reports &amp; Analytics"><span class="nav-icon" data-icon="chart"></span><span class="nav-label">Reports &amp; Analytics</span></button>
+          <button class="nav-item" type="button" data-nav-page="Staff &amp; Users"><span class="nav-icon" data-icon="user-group"></span><span class="nav-label">Staff &amp; Users</span></button>
+        </nav>
+        <div class="nav-caption nav-caption-bottom">PREFERENCES</div>
+        <nav class="primary-nav">
+          <button class="nav-item" type="button" data-nav-page="Settings"><span class="nav-icon" data-icon="settings"></span><span class="nav-label">Settings</span></button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="help-icon" aria-hidden="true">?</div>
+          <div class="help-copy"><strong>Need a hand?</strong><small>Contact your system administrator</small></div>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <button class="icon-button sidebar-toggle" type="button" aria-label="Collapse navigation" aria-expanded="true" data-toggle-sidebar><span data-icon="menu"></span></button>
+          <div class="page-heading">
+            <h1>Add New Social Hall</h1>
+            <div class="breadcrumb"><a href="./dashboard.html">Administration</a><span class="breadcrumb-separator">/</span><a href="./halls.html">Social Halls</a><span class="breadcrumb-separator">/</span><strong>Add New Hall</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <label class="global-search">
+              <span data-icon="search" aria-hidden="true"></span>
+              <input id="global-search" type="search" placeholder="Search records..." autocomplete="off" aria-label="Search SHEMS records">
+              <kbd>⌘ K</kbd>
+              <div class="search-results" id="search-results" role="status" hidden></div>
+            </label>
+            <div class="menu-anchor">
+              <button class="icon-button notification-button" type="button" aria-label="Notifications, 3 unread" aria-expanded="false" data-menu-trigger="notifications">
+                <span data-icon="bell"></span><i class="unread-dot"></i>
+              </button>
+              <section class="popover notification-popover" data-menu="notifications" hidden aria-label="Notifications">
+                <div class="popover-heading"><strong>Notifications</strong><span class="unread-label">3 new</span></div>
+                <div class="notification-row"><span class="notification-bullet blue"></span><div><strong>New reservation request</strong><small>Serena M. · 12 minutes ago</small></div></div>
+                <div class="notification-row"><span class="notification-bullet green"></span><div><strong>Payment recorded</strong><small>TZS 850,000 · 1 hour ago</small></div></div>
+                <div class="notification-row"><span class="notification-bullet amber"></span><div><strong>Hall maintenance reminder</strong><small>Garden Pavilion · Yesterday</small></div></div>
+              </section>
+            </div>
+            <div class="profile-anchor menu-anchor">
+              <button class="profile-trigger" type="button" aria-expanded="false" data-menu-trigger="profile">
+                <span class="avatar">JM</span><span class="profile-details"><strong>James Mwakalinga</strong><small>Administrator</small></span><span class="chevron" data-icon="chevron-down"></span>
+              </button>
+              <section class="popover profile-popover" data-menu="profile" hidden aria-label="Profile menu">
+                <div class="profile-menu-heading"><span class="avatar">JM</span><div><strong>James Mwakalinga</strong><small>Administrator</small></div></div>
+                <button type="button" data-api-settings>Workspace settings</button>
+                <button type="button" data-api-logout>Log out</button>
+              </section>
+            </div>
+          </div>
+        </header>
+
+        <main class="registration-content">
+          <div class="registration-heading">
+            <div>
+              <a class="back-link" id="back-to-halls-from-add" href="./halls.html"><span aria-hidden="true">←</span> Back to Social Halls</a>
+              <div class="eyebrow">VENUE ADMINISTRATION</div>
+              <h2>Add New Social Hall</h2>
+              <p>Enter the hall details below to add it to the hall directory.</p>
+            </div>
+            <div class="demo-badge"><span></span> API managed</div>
+          </div>
+
+          <form id="hall-registration-form" novalidate>
+            <div class="registration-layout">
+              <div class="registration-main">
+                <section class="form-section card" aria-labelledby="basic-info-title">
+                  <header class="form-section-header"><span class="section-number">01</span><div><h3 id="basic-info-title">Basic Information</h3><p>Tell us the hall name and where it is located.</p></div></header>
+                  <div class="form-grid">
+                    <label class="field full-width" for="hall-name"><span>Hall Name <i aria-hidden="true">*</i></span><input id="hall-name" name="name" type="text" maxlength="100" autocomplete="organization-title" placeholder="e.g. Grand Celebration Hall" required aria-describedby="hall-name-error"><small class="field-error" id="hall-name-error"></small></label>
+                    <label class="field full-width" for="hall-location"><span>Location <i aria-hidden="true">*</i></span><input id="hall-location" name="location" type="text" maxlength="160" autocomplete="street-address" placeholder="e.g. Kinondoni, Dar es Salaam" required aria-describedby="hall-location-error"><small class="field-error" id="hall-location-error"></small></label>
+                    <label class="field full-width" for="hall-description"><span>Hall Description <i aria-hidden="true">*</i></span><textarea id="hall-description" name="description" rows="4" maxlength="500" placeholder="Describe the venue and the types of events it can accommodate..." required aria-describedby="hall-description-error description-count"></textarea><span class="field-meta"><small class="field-error" id="hall-description-error"></small><small id="description-count">0 / 500 characters</small></span></label>
+                  </div>
+                </section>
+
+                <section class="form-section card" aria-labelledby="capacity-title">
+                  <header class="form-section-header"><span class="section-number">02</span><div><h3 id="capacity-title">Capacity and Pricing</h3><p>Set the maximum guest capacity and standard rental rate.</p></div></header>
+                  <div class="form-grid two-fields">
+                    <label class="field" for="hall-capacity"><span>Maximum Capacity <i aria-hidden="true">*</i></span><div class="input-suffix"><input id="hall-capacity" name="capacity" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 250" required aria-describedby="hall-capacity-error"><span>guests</span></div><small class="field-error" id="hall-capacity-error"></small></label>
+                    <label class="field" for="hall-price"><span>Standard Rental Price</span><div class="input-prefix"><span>TZS</span><input id="hall-price" name="standardRentalPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="Optional" aria-describedby="hall-price-error"></div><small class="field-hint">Leave blank if a standard rate is not configured.</small><small class="field-error" id="hall-price-error"></small></label>
+                  </div>
+                </section>
+
+                <section class="form-section card" aria-labelledby="preparation-title">
+                  <header class="form-section-header"><span class="section-number">03</span><div><h3 id="preparation-title">Preparation Settings</h3><p>Configure the hall's turnaround interval.</p></div></header>
+                  <div class="form-grid">
+                    <label class="field" for="preparation-minutes"><span>Preparation Duration <i aria-hidden="true">*</i></span><div class="input-suffix"><input id="preparation-minutes" name="preparationMinutes" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 60" required aria-describedby="preparation-hint preparation-error"><span>minutes</span></div><small class="field-hint" id="preparation-hint">Cleaning and preparation time required between events.</small><small class="field-error" id="preparation-error"></small></label>
+                  </div>
+                </section>
+
+                <section class="form-section card" aria-labelledby="facilities-title">
+                  <header class="form-section-header"><span class="section-number">04</span><div><h3 id="facilities-title">Facilities and Amenities</h3><p>Select all available facilities. This section is optional.</p></div></header>
+                  <fieldset class="facility-fieldset">
+                    <legend class="sr-only">Available facilities</legend>
+                    <div class="facility-options" id="facility-options"></div>
+                  </fieldset>
+                  <div class="custom-facility-entry">
+                    <label class="field" for="custom-facility"><span>Add a custom facility</span><input id="custom-facility" type="text" maxlength="50" placeholder="e.g. Waterfront view" aria-describedby="custom-facility-error"></label>
+                    <button class="secondary-button" id="add-facility-button" type="button">Add facility</button>
+                  </div>
+                  <small class="field-error" id="custom-facility-error" role="status"></small>
+                  <div class="custom-facility-tags" id="custom-facility-tags" aria-label="Custom facilities"></div>
+                  <div class="selected-facility-tags" id="selected-facility-tags" aria-label="Selected facilities"></div>
+                </section>
+              </div>
+
+              <div class="registration-aside">
+                <section class="form-section card" aria-labelledby="status-title">
+                  <header class="form-section-header"><span class="section-number">05</span><div><h3 id="status-title">Operational Status</h3><p>Select the current operating state.</p></div></header>
+                  <fieldset class="status-fieldset" aria-describedby="status-error">
+                    <legend class="sr-only">Choose an operational status</legend>
+                    <label class="status-choice"><input type="radio" name="operationalStatus" value="Active" required><span class="status-choice-icon active"></span><span><strong>Active</strong><small>Hall is operational.</small></span></label>
+                    <label class="status-choice"><input type="radio" name="operationalStatus" value="Maintenance" required><span class="status-choice-icon maintenance"></span><span><strong>Maintenance</strong><small>Hall is undergoing maintenance.</small></span></label>
+                    <label class="status-choice"><input type="radio" name="operationalStatus" value="Inactive" required><span class="status-choice-icon inactive"></span><span><strong>Inactive</strong><small>Hall is not currently operational.</small></span></label>
+                  </fieldset>
+                  <small class="field-error" id="status-error"></small>
+                  <p class="status-note">Operational status is separate from date-specific scheduling availability.</p>
+                </section>
+
+                <section class="form-section card" aria-labelledby="image-title">
+                  <header class="form-section-header"><span class="section-number">06</span><div><h3 id="image-title">Hall Image</h3><p>Add a venue photo to the listing.</p></div></header>
+                  <div class="image-preview-frame">
+                    <img id="image-preview" src="../assets/images/halls/fallback.svg" alt="Hall image preview">
+                    <span class="image-fallback-label" id="image-fallback-label">Default preview</span>
+                  </div>
+                  <label class="field image-picker" for="hall-image"><span>Choose an image</span><input id="hall-image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="hall-image-hint hall-image-error"></label>
+                  <small class="field-hint" id="hall-image-hint">JPEG, PNG or WebP · Maximum 5 MB</small>
+                  <small class="field-error" id="hall-image-error"></small>
+                  <div class="image-actions"><button class="secondary-button" id="replace-image-button" type="button">Replace image</button><button class="quiet-button" id="remove-image-button" type="button" hidden>Remove</button></div>
+                </section>
+              </div>
+            </div>
+
+            <div class="form-error-summary" id="form-error-summary" role="alert" hidden></div>
+            <div class="form-footer">
+              <span><i aria-hidden="true">*</i> Required fields</span>
+              <div><button class="cancel-button" id="cancel-hall-button" type="button">Cancel</button><button class="save-hall-button" id="save-hall-button" type="submit"><span data-icon="check"></span>Save Hall</button></div>
+            </div>
+          </form>
+          <footer class="halls-footer"><span>© <span id="footer-year"></span> SHEMS · Social Hall Event Management System</span><span><i></i> Live API data</span></footer>
+        </main>
+      </div>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <dialog class="halls-dialog" id="unsaved-hall-dialog">
+      <div class="dialog-heading"><h2 id="unsaved-hall-title">Discard unsaved changes?</h2><p>The hall has not been saved.</p></div>
+      <div class="dialog-actions">
+        <button type="button" data-unsaved-hall="keep">Keep Editing</button>
+        <button class="confirm-button" type="button" data-unsaved-hall="discard">Discard Changes</button>
+      </div>
+    </dialog>
+  </body>
+</html>

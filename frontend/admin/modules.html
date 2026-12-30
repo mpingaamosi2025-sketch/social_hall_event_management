@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102A43">
+    <meta name="description" content="SHEMS administration modules">
+    <title>SHEMS | Administration</title>
+    <link rel="stylesheet" href="../css/variables.css?v=4">
+    <link rel="stylesheet" href="../css/global.css?v=4">
+    <link rel="stylesheet" href="../css/admin.css?v=4">
+    <link rel="stylesheet" href="../css/responsive.css?v=4">
+    <link rel="stylesheet" href="../css/module-pages.css?v=4">
+    <script src="../js/admin/auth-gate.js"></script>
+    <script type="module" src="../js/admin/module-pages.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="mobile-scrim" data-close-drawer hidden></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="./dashboard.html"><span class="brand-mark">S</span><span class="brand-copy"><strong>SHEMS</strong><small>Event management</small></span></a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="primary-nav">
+          <a class="nav-item" href="./dashboard.html"><span class="nav-icon" data-icon="dashboard"></span><span class="nav-label">Dashboard</span></a>
+          <a class="nav-item" href="./halls.html"><span class="nav-icon" data-icon="building"></span><span class="nav-label">Social Halls</span></a>
+          <a class="nav-item" href="./reservations.html"><span class="nav-icon" data-icon="calendar"></span><span class="nav-label">Reservations</span></a>
+          <a class="nav-item" href="./modules.html?module=events" data-module-link="events"><span class="nav-icon" data-icon="sparkles"></span><span class="nav-label">Events Management</span></a>
+          <a class="nav-item" href="./modules.html?module=customers" data-module-link="customers"><span class="nav-icon" data-icon="users"></span><span class="nav-label">Customers</span></a>
+          <a class="nav-item" href="./modules.html?module=payments" data-module-link="payments"><span class="nav-icon" data-icon="wallet"></span><span class="nav-label">Payments &amp; Transactions</span></a>
+          <a class="nav-item" href="./modules.html?module=reports" data-module-link="reports"><span class="nav-icon" data-icon="chart"></span><span class="nav-label">Reports &amp; Analytics</span></a>
+          <a class="nav-item" href="./modules.html?module=staff" data-module-link="staff"><span class="nav-icon" data-icon="user-group"></span><span class="nav-label">Staff &amp; Users</span></a>
+        </nav>
+        <div class="nav-caption nav-caption-bottom">PREFERENCES</div>
+        <nav class="primary-nav"><a class="nav-item" href="./modules.html?module=settings" data-module-link="settings"><span class="nav-icon" data-icon="settings"></span><span class="nav-label">Settings</span></a></nav>
+        <div class="sidebar-footer"><div class="help-icon" aria-hidden="true">?</div><div class="help-copy"><strong>Need a hand?</strong><small>Contact your system administrator</small></div></div>
+      </aside>
+      <div class="main-shell">
+        <header class="topbar">
+          <button class="icon-button sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="true" data-toggle-sidebar><span data-icon="menu"></span></button>
+          <div class="page-heading"><h1 id="module-title">Administration</h1><div class="breadcrumb"><a href="./dashboard.html">Workspace</a><span>/</span><strong id="module-breadcrumb">Administration</strong></div></div>
+          <span class="module-demo-badge">Connected to API</span>
+        </header>
+        <main class="module-content" id="module-content"></main>
+      </div>
+    </div>
+    <dialog class="app-dialog" id="module-dialog" aria-labelledby="module-dialog-title">
+      <form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="Close dialog"><span data-icon="close"></span></button></form>
+      <div id="module-dialog-content"></div>
+    </dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

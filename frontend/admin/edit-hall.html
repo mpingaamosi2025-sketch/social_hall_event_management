@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Hall | SHEMS</title>
+    <link rel="stylesheet" href="../css/variables.css?v=4">
+    <link rel="stylesheet" href="../css/global.css?v=4">
+    <link rel="stylesheet" href="../css/admin.css?v=4">
+    <link rel="stylesheet" href="../css/responsive.css?v=4">
+    <link rel="stylesheet" href="../css/halls.css?v=4">
+    <link rel="stylesheet" href="../css/add-hall.css?v=4">
+    <script src="../js/admin/auth-gate.js"></script>
+    <script type="module" src="../js/admin/edit-hall.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="mobile-scrim" data-close-drawer hidden></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="./dashboard.html"><span class="brand-mark">S</span><span class="brand-copy"><strong>SHEMS</strong><small>Event management</small></span></a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="primary-nav">
+          <button class="nav-item" type="button" data-nav-page="Dashboard"><span class="nav-icon" data-icon="dashboard"></span><span class="nav-label">Dashboard</span></button>
+          <button class="nav-item active" type="button" data-nav-page="Social Halls"><span class="nav-icon" data-icon="building"></span><span class="nav-label">Social Halls</span></button>
+          <button class="nav-item" type="button" data-nav-page="Reservations"><span class="nav-icon" data-icon="calendar"></span><span class="nav-label">Reservations</span></button>
+        </nav>
+      </aside>
+      <div class="main-shell">
+        <header class="topbar">
+          <button class="icon-button sidebar-toggle" type="button" aria-label="Toggle navigation" data-toggle-sidebar><span data-icon="menu"></span></button>
+          <div class="page-heading"><h1>Edit Social Hall</h1><div class="breadcrumb"><a href="./dashboard.html">Workspace</a><span>/</span><a href="./halls.html">Social Halls</a><span>/</span><strong>Edit Hall</strong></div></div>
+        </header>
+        <main class="registration-content">
+          <div class="registration-heading">
+            <div><a class="back-link" id="back-to-details" href="./halls.html">← Back to Hall Details</a><div class="eyebrow">VENUE ADMINISTRATION</div><h2>Edit Social Hall</h2><p>Update the hall record while preserving its ID and date added.</p></div>
+            <div class="demo-badge"><span></span> API managed</div>
+          </div>
+          <form id="hall-edit-form" novalidate>
+            <div class="registration-layout">
+              <div class="registration-main">
+                <section class="form-section card"><header class="form-section-header"><span class="section-number">01</span><div><h3>Basic Information</h3><p>Update the hall name and location.</p></div></header>
+                  <div class="form-grid">
+                    <label class="field full-width" for="hall-name"><span>Hall Name <i>*</i></span><input id="hall-name" name="name" maxlength="100" required><small class="field-error" id="hall-name-error"></small></label>
+                    <label class="field full-width" for="hall-location"><span>Location <i>*</i></span><input id="hall-location" name="location" maxlength="160" required><small class="field-error" id="hall-location-error"></small></label>
+                    <label class="field full-width" for="hall-description"><span>Hall Description <i>*</i></span><textarea id="hall-description" name="description" rows="4" maxlength="500" required></textarea><span class="field-meta"><small class="field-error" id="hall-description-error"></small><small id="description-count">0 / 500 characters</small></span></label>
+                  </div>
+                </section>
+                <section class="form-section card"><header class="form-section-header"><span class="section-number">02</span><div><h3>Capacity and Preparation</h3><p>Update capacity, rental price and turnaround time.</p></div></header>
+                  <div class="form-grid two-fields">
+                    <label class="field" for="hall-capacity"><span>Maximum Capacity <i>*</i></span><div class="input-suffix"><input id="hall-capacity" name="capacity" type="number" min="1" step="1" required><span>guests</span></div><small class="field-error" id="hall-capacity-error"></small></label>
+                    <label class="field" for="hall-price"><span>Standard Rental Price</span><div class="input-prefix"><span>TZS</span><input id="hall-price" name="standardRentalPrice" type="number" min="0" step="any"></div><small class="field-hint">Leave blank if no standard rate is configured.</small><small class="field-error" id="hall-price-error"></small></label>
+                    <label class="field full-width" for="preparation-minutes"><span>Preparation Duration <i>*</i></span><div class="input-suffix"><input id="preparation-minutes" name="preparationMinutes" type="number" min="0" step="1" required><span>minutes</span></div><small class="field-error" id="preparation-error"></small></label>
+                  </div>
+                </section>
+                <section class="form-section card"><header class="form-section-header"><span class="section-number">03</span><div><h3>Facilities</h3><p>Select preset facilities or add custom entries.</p></div></header>
+                  <fieldset class="facility-fieldset"><div class="facility-options" id="facility-options"></div></fieldset>
+                  <div class="custom-facility-entry"><label class="field" for="custom-facility"><span>Add a custom facility</span><input id="custom-facility" maxlength="50"></label><button class="secondary-button" id="add-facility-button" type="button">Add facility</button></div>
+                  <small class="field-error" id="custom-facility-error"></small><div class="custom-facility-tags" id="custom-facility-tags"></div><div class="selected-facility-tags" id="selected-facility-tags"></div>
+                </section>
+              </div>
+              <div class="registration-aside">
+                <section class="form-section card"><header class="form-section-header"><span class="section-number">04</span><div><h3>Operational Status</h3><p>Update the current operating state.</p></div></header>
+                  <fieldset class="status-fieldset"><label class="status-choice"><input type="radio" name="operationalStatus" value="Active" required><span><strong>Active</strong><small>Hall is operational.</small></span></label><label class="status-choice"><input type="radio" name="operationalStatus" value="Maintenance" required><span><strong>Maintenance</strong><small>Hall is undergoing maintenance.</small></span></label><label class="status-choice"><input type="radio" name="operationalStatus" value="Inactive" required><span><strong>Inactive</strong><small>Hall is not operational.</small></span></label></fieldset>
+                  <small class="field-error" id="status-error"></small>
+                </section>
+                <section class="form-section card"><header class="form-section-header"><span class="section-number">05</span><div><h3>Hall Image</h3><p>Replace or remove the local image.</p></div></header>
+                  <div class="image-preview-frame"><img id="image-preview" src="../assets/images/halls/fallback.svg" alt="Hall preview"><span class="image-fallback-label" id="image-fallback-label">Default preview</span></div>
+                  <label class="field image-picker" for="hall-image"><span>Choose an image</span><input id="hall-image" type="file" accept="image/jpeg,image/png,image/webp"></label><small class="field-hint">JPEG, PNG or WebP · Maximum 5 MB</small><small class="field-error" id="hall-image-error"></small>
+                  <div class="image-actions"><button class="secondary-button" id="replace-image-button" type="button">Replace image</button><button class="quiet-button" id="remove-image-button" type="button">Remove</button></div>
+                </section>
+              </div>
+            </div>
+            <div class="form-error-summary" id="form-error-summary" role="alert" hidden></div>
+            <div class="form-footer"><span><i>*</i> Required fields</span><div><button class="cancel-button" id="cancel-edit-button" type="button">Cancel</button><button class="save-hall-button" id="save-hall-button" type="submit">Save Changes</button></div></div>
+          </form>
+        </main>
+      </div>
+    </div>
+    <dialog class="halls-dialog" id="unsaved-dialog"><div class="dialog-heading"><h2 id="unsaved-title">Discard unsaved changes?</h2><p>Your hall changes have not been saved.</p></div><div class="dialog-actions"><button type="button" data-unsaved="keep">Keep Editing</button><button class="confirm-button" type="button" data-unsaved="discard">Discard Changes</button></div></dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </body>
+</html>

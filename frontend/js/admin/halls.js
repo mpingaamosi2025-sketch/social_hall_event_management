@@ -1,3 +1,6 @@
+import { loadHalls, updateHallStatus } from './hall-data.js';
+import { navigateToPage } from './page-navigation.js';
+
 const iconPaths = {
   dashboard: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
   building: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h1m6 0h1M8 11h1m6 0h1"/>',
@@ -35,26 +38,13 @@ function escapeHtml(value) {
 
 function money(value) {
   if (value == null) return 'Not configured';
-  return `TZS ${new Intl.NumberFormat('en-TZ', { maximumFractionDigits: 0 }).format(value)}`;
+  return `TZS ${new Intl.NumberFormat('en-TZ', { maximumFractionDigits: 2 }).format(value)}`;
 }
 
-const halls = [
-  { id: 'hall-001', name: 'Grand Celebration Hall', location: 'Kinondoni, Dar es Salaam', description: 'A spacious modern venue for weddings and major celebrations.', capacity: 500, standardRentalPrice: 1800000, preparationMinutes: 90, facilities: ['Parking', 'Sound system', 'Air conditioning', 'Catering kitchen', 'Stage'], operationalStatus: 'Active', image: '../assets/images/halls/grand-hall.svg', dateAdded: '2026-11-28' },
-  { id: 'hall-002', name: 'Garden Pavilion', location: 'Masaki, Dar es Salaam', description: 'An elegant pavilion surrounded by landscaped gardens.', capacity: 250, standardRentalPrice: 950000, preparationMinutes: 120, facilities: ['Parking', 'Garden', 'Air conditioning', 'Sound system'], operationalStatus: 'Active', image: '../assets/images/halls/garden-pavilion.svg', dateAdded: '2026-11-20' },
-  { id: 'hall-003', name: 'Lakeview Terrace', location: 'Mikocheni, Dar es Salaam', description: 'Bright terrace venue for conferences and social gatherings.', capacity: 180, standardRentalPrice: 780000, preparationMinutes: 60, facilities: ['Parking', 'Projector', 'Sound system', 'Wi-Fi'], operationalStatus: 'Maintenance', image: '../assets/images/halls/lakeview.svg', dateAdded: '2026-11-15' },
-  { id: 'hall-004', name: 'Community Hall', location: 'Temeke, Dar es Salaam', description: 'A flexible community venue for meetings and local events.', capacity: 120, standardRentalPrice: 420000, preparationMinutes: 60, facilities: ['Parking', 'Sound system'], operationalStatus: 'Active', image: '../assets/images/halls/community-hall.svg', dateAdded: '2026-11-10' },
-  { id: 'hall-005', name: 'Upendo Conference Suite', location: 'Posta, Dar es Salaam', description: 'A compact professional setting for workshops and conferences.', capacity: 80, standardRentalPrice: 350000, preparationMinutes: 45, facilities: ['Air conditioning', 'Projector', 'Wi-Fi'], operationalStatus: 'Active', image: '../assets/images/halls/fallback.svg', dateAdded: '2026-10-30' },
-  { id: 'hall-006', name: 'Riverside Banquet Room', location: 'Jangwani, Dar es Salaam', description: 'Intimate banquet room beside the Msimbazi river precinct.', capacity: 60, standardRentalPrice: null, preparationMinutes: 45, facilities: [], operationalStatus: 'Inactive', image: null, dateAdded: '2026-10-22' },
-  { id: 'hall-007', name: 'Kilimanjaro Ballroom', location: 'Arusha City Centre', description: 'Large ballroom suited to conferences and formal receptions.', capacity: 620, standardRentalPrice: 2200000, preparationMinutes: 150, facilities: ['Parking', 'Sound system', 'Air conditioning', 'Stage', 'Loading bay'], operationalStatus: 'Active', image: '../assets/images/halls/grand-hall.svg', dateAdded: '2026-10-18' },
-  { id: 'hall-008', name: 'Ngorongoro Hall', location: 'Njiro, Arusha', description: 'Versatile event hall with a modern reception area.', capacity: 340, standardRentalPrice: 1250000, preparationMinutes: 90, facilities: ['Parking', 'Catering kitchen', 'Sound system', 'Generator'], operationalStatus: 'Maintenance', image: '../assets/images/halls/community-hall.svg', dateAdded: '2026-10-12' },
-  { id: 'hall-009', name: 'Mwanza Waterfront Hall', location: 'Mwanza City Centre', description: 'Waterfront hall for corporate functions and weddings.', capacity: 400, standardRentalPrice: 1400000, preparationMinutes: 75, facilities: ['Parking', 'Waterfront view', 'Sound system', 'Air conditioning'], operationalStatus: 'Active', image: '../assets/images/halls/lakeview.svg', dateAdded: '2026-09-29' },
-  { id: 'hall-010', name: 'Stone Town Reception Hall', location: 'Zanzibar Stone Town', description: 'Historic-style reception hall in the heart of Stone Town.', capacity: 220, standardRentalPrice: 1100000, preparationMinutes: 90, facilities: ['Parking nearby', 'Sound system', 'Decor storage'], operationalStatus: 'Inactive', image: '../assets/images/halls/garden-pavilion.svg', dateAdded: '2026-09-20' },
-  { id: 'hall-011', name: 'Dodoma Civic Suite', location: 'Dodoma Central', description: 'Professional civic suite for formal gatherings and seminars.', capacity: 150, standardRentalPrice: 560000, preparationMinutes: 60, facilities: ['Parking', 'Projector', 'Air conditioning'], operationalStatus: 'Active', image: '../assets/images/halls/fallback.svg', dateAdded: '2026-09-11' },
-  { id: 'hall-012', name: 'Mbalizi Garden Hall', location: 'Mbeya City Centre', description: 'Garden-facing hall for intimate celebrations and meetings.', capacity: 95, standardRentalPrice: null, preparationMinutes: 45, facilities: ['Garden', 'Parking'], operationalStatus: 'Maintenance', image: null, dateAdded: '2026-08-24' }
-];
+let halls = [];
 
 const state = {
-  query: '',
+  query: new URLSearchParams(window.location.search).get('search') || '',
   status: 'all',
   location: 'all',
   capacity: 'all',
@@ -201,7 +191,7 @@ function emptyMarkup(table = '') {
   const hasFilters = state.query || state.status !== 'all' || state.location !== 'all' || state.capacity !== 'all';
   const title = halls.length === 0 ? 'No halls have been registered' : 'No halls match your filters';
   const copy = halls.length === 0
-    ? 'This demonstration currently has no registered social halls.'
+    ? 'No social halls have been registered yet.'
     : 'Try changing or clearing the current hall search and filters.';
   const action = halls.length === 0 ? '<button type="button" data-add-hall>Add New Hall</button>' : '<button type="button" data-clear-empty>Clear Filters</button>';
   const markup = `<div class="${table === 'table' ? 'listing-empty table-empty' : 'listing-empty'}"><div class="empty-inner">${icon('building')}<h3>${title}</h3><p>${copy}</p>${action}</div></div>`;
@@ -224,7 +214,7 @@ function renderPagination(filtered) {
 function render() {
   const filtered = getFilteredHalls();
   elements.count.textContent = `${filtered.length} ${filtered.length === 1 ? 'hall' : 'halls'}`;
-  elements.description.textContent = filtered.length === halls.length ? 'registered in the sample dataset' : 'matching your filters';
+  elements.description.textContent = filtered.length === halls.length ? 'registered in the API' : 'matching your filters';
   renderSummary();
   renderCards(filtered);
   renderTable(filtered);
@@ -255,9 +245,9 @@ function resetFilters() {
   render();
 }
 
-function showToast(message) {
+function showToast(message, error = false) {
   const toast = document.createElement('div');
-  toast.className = 'toast';
+  toast.className = `toast${error ? ' error' : ''}`;
   toast.textContent = message;
   document.querySelector('#toast-region').append(toast);
   window.setTimeout(() => toast.remove(), 3500);
@@ -276,14 +266,13 @@ function findHall(id) {
   return halls.find(hall => hall.id === id);
 }
 
-function showAddHallPlaceholder() {
-  openDialog('Add New Hall', 'The full hall registration form is intentionally outside UI-02. This action is an informational prototype placeholder.', '<div class="dialog-actions"><button type="button" data-close-halls-dialog>Close</button></div>');
+function navigateToRegistration() {
+  window.location.href = './add-hall.html';
 }
 
 function showHallDetails(hallId) {
-  const hall = findHall(hallId);
-  if (!hall) return;
-  openDialog(hall.name, hall.description || 'No description is configured for this sample hall.', `<div class="hall-details-row" style="margin:0"><div class="hall-detail"><span>Location</span><strong>${escapeHtml(hall.location)}</strong></div><div class="hall-detail"><span>Operational status</span><strong>${escapeHtml(hall.operationalStatus)}</strong></div><div class="hall-detail"><span>Maximum capacity</span><strong>${hall.capacity} guests</strong></div><div class="hall-detail"><span>Preparation time</span><strong>${hall.preparationMinutes} minutes</strong></div></div><div class="dialog-actions"><button type="button" data-close-halls-dialog>Close</button></div>`);
+  if (!findHall(hallId)) return;
+  window.location.href = `./hall-details.html?id=${encodeURIComponent(hallId)}`;
 }
 
 function showPrototype(name, hallId) {
@@ -316,9 +305,23 @@ function closeTopMenus(except = '') {
   });
 }
 
-populateLocations();
-render();
+elements.search.value = state.query;
+loadHalls().then(records => {
+  halls = records;
+  populateLocations();
+  render();
+}).catch(error => {
+  elements.count.textContent = 'Unavailable';
+  elements.description.textContent = 'Could not load halls from the API';
+  elements.cardView.innerHTML = `<div class="listing-empty"><div class="empty-inner">${icon('close')}<h3>Could not load halls</h3><p>${escapeHtml(error.message)}</p></div></div>`;
+  elements.tableBody.innerHTML = `<tr><td colspan="8">${escapeHtml(error.message)}</td></tr>`;
+});
 document.querySelector('#footer-year').textContent = new Date().getFullYear();
+const createdHallName = sessionStorage.getItem('shems-created-hall-name');
+if (createdHallName) {
+  sessionStorage.removeItem('shems-created-hall-name');
+  showToast(`${createdHallName} was added to the hall listing.`);
+}
 
 document.querySelectorAll('[data-icon]').forEach(element => {
   element.innerHTML = icon(element.dataset.icon);
@@ -334,7 +337,7 @@ elements.location.addEventListener('change', event => { state.location = event.t
 elements.capacity.addEventListener('change', event => { state.capacity = event.target.value; state.page = 1; render(); });
 elements.sort.addEventListener('change', event => { state.sort = event.target.value; state.page = 1; render(); });
 document.querySelector('#clear-filters').addEventListener('click', resetFilters);
-document.querySelector('#add-hall-button').addEventListener('click', showAddHallPlaceholder);
+document.querySelector('#add-hall-button').addEventListener('click', navigateToRegistration);
 
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
   state.view = button.dataset.view;
@@ -367,14 +370,10 @@ document.querySelector('[data-close-drawer]').addEventListener('click', () => {
 });
 
 document.querySelectorAll('[data-nav-page]').forEach(button => button.addEventListener('click', () => {
-  if (button.dataset.navPage === 'Dashboard') {
-    window.location.href = './dashboard.html';
-  } else if (button.dataset.navPage === 'Social Halls') {
+  if (button.dataset.navPage === 'Social Halls') {
     document.querySelector('#sidebar').classList.remove('mobile-open');
     document.querySelector('[data-close-drawer]').hidden = true;
-  } else {
-    showPrototype(`${button.dataset.navPage} Page`);
-  }
+  } else navigateToPage(button.dataset.navPage);
 }));
 
 elements.globalSearch.addEventListener('input', event => {
@@ -390,7 +389,7 @@ elements.globalSearch.addEventListener('input', event => {
   elements.globalResults.hidden = false;
   elements.globalResults.innerHTML = matches.length
     ? matches.map(hall => `<button class="search-result" type="button" data-global-hall="${hall.id}"><span>${escapeHtml(hall.name)}</span><small>Social hall</small></button>`).join('')
-    : '<div class="empty-state">No matching sample records.</div>';
+    : '<div class="empty-state">No matching hall records.</div>';
 });
 
 document.addEventListener('keydown', event => {
@@ -398,7 +397,13 @@ document.addEventListener('keydown', event => {
     event.preventDefault();
     elements.globalSearch.focus();
   }
-  if (event.key === 'Escape') elements.globalResults.hidden = true;
+  if (event.key === 'Escape') {
+    elements.globalResults.hidden = true;
+    closeTopMenus();
+    closeMenus();
+    document.querySelector('#sidebar').classList.remove('mobile-open');
+    document.querySelector('[data-close-drawer]').hidden = true;
+  }
 });
 
 document.addEventListener('click', event => {
@@ -430,15 +435,15 @@ document.addEventListener('click', event => {
     return;
   }
   const add = event.target.closest('[data-add-hall]');
-  if (add) return showAddHallPlaceholder();
+  if (add) return navigateToRegistration();
   const clearEmpty = event.target.closest('[data-clear-empty]');
   if (clearEmpty) return resetFilters();
   const viewHall = event.target.closest('[data-view-hall]');
   if (viewHall) return showHallDetails(viewHall.dataset.viewHall);
   const editHall = event.target.closest('[data-edit-hall]');
-  if (editHall) return showPrototype('Edit Hall', editHall.dataset.editHall);
+  if (editHall) return window.location.href = `./edit-hall.html?id=${encodeURIComponent(editHall.dataset.editHall)}`;
   const scheduleHall = event.target.closest('[data-schedule-hall]');
-  if (scheduleHall) return showPrototype('View Reservation Schedule', scheduleHall.dataset.scheduleHall);
+  if (scheduleHall) return window.location.href = `./reservations.html?hall=${encodeURIComponent(scheduleHall.dataset.scheduleHall)}`;
   const statusHall = event.target.closest('[data-status-hall]');
   if (statusHall) return showStatusDialog(statusHall.dataset.statusHall);
   const closeButton = event.target.closest('[data-close-halls-dialog]');
@@ -457,10 +462,12 @@ document.addEventListener('click', event => {
     const hall = findHall(confirmStatus.dataset.confirmStatus);
     const nextStatus = confirmStatus.dataset.nextStatus;
     if (hall && nextStatus) {
-      hall.operationalStatus = nextStatus;
-      render();
-      closeDialog();
-      showToast(`${hall.name} changed to ${nextStatus}. Existing reservations were not cancelled.`);
+      updateHallStatus(hall.id, nextStatus).then(updated => {
+        hall.operationalStatus = updated.operationalStatus;
+        render();
+        closeDialog();
+        showToast(`${hall.name} changed to ${nextStatus}. Existing reservations were not cancelled.`);
+      }).catch(error => showToast(`Could not update hall status: ${error.message}`, true));
     }
     return;
   }

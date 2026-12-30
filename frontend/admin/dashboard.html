@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#172554">
-    <meta name="description" content="SHEMS administration dashboard prototype">
+    <meta name="theme-color" content="#102A43">
+    <meta name="description" content="SHEMS administration dashboard">
     <title>Dashboard | SHEMS</title>
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/global.css">
-    <link rel="stylesheet" href="../css/admin.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/variables.css?v=4">
+    <link rel="stylesheet" href="../css/global.css?v=4">
+    <link rel="stylesheet" href="../css/admin.css?v=4">
+    <link rel="stylesheet" href="../css/responsive.css?v=4">
+    <script src="../js/admin/auth-gate.js"></script>
     <script type="module" src="../js/admin/dashboard.js"></script>
   </head>
   <body>
@@ -51,7 +52,7 @@
           <div class="topbar-actions">
             <label class="global-search">
               <span data-icon="search" aria-hidden="true"></span>
-              <input id="global-search" type="search" placeholder="Search anything..." autocomplete="off" aria-label="Search sample records">
+              <input id="global-search" type="search" placeholder="Search halls, reservations..." autocomplete="off" aria-label="Search SHEMS records">
               <kbd>⌘ K</kbd>
               <div class="search-results" id="search-results" role="status" hidden></div>
             </label>
@@ -60,20 +61,18 @@
                 <span data-icon="bell"></span><i class="unread-dot"></i>
               </button>
               <section class="popover notification-popover" data-menu="notifications" hidden aria-label="Notifications">
-                <div class="popover-heading"><strong>Notifications</strong><span class="unread-label">3 new</span></div>
-                <div class="notification-row"><span class="notification-bullet blue"></span><div><strong>New reservation request</strong><small>Serena M. · 12 minutes ago</small></div></div>
-                <div class="notification-row"><span class="notification-bullet green"></span><div><strong>Payment recorded</strong><small>TZS 850,000 · 1 hour ago</small></div></div>
-                <div class="notification-row"><span class="notification-bullet amber"></span><div><strong>Hall maintenance reminder</strong><small>Garden Pavilion · Yesterday</small></div></div>
+                <div class="popover-heading"><strong>Notifications</strong></div>
+                <div class="notification-row"><div><strong>Notifications are not configured</strong><small>Review reservations and payments for updates.</small></div></div>
               </section>
             </div>
             <div class="profile-anchor menu-anchor">
               <button class="profile-trigger" type="button" aria-expanded="false" data-menu-trigger="profile">
-                <span class="avatar">JM</span><span class="profile-details"><strong>James Mwakalinga</strong><small>Administrator</small></span><span class="chevron" data-icon="chevron-down"></span>
+                <span class="avatar">AD</span><span class="profile-details"><strong>Administrator</strong><small>SHEMS admin</small></span><span class="chevron" data-icon="chevron-down"></span>
               </button>
               <section class="popover profile-popover" data-menu="profile" hidden aria-label="Profile menu">
-                <div class="profile-menu-heading"><span class="avatar">JM</span><div><strong>James Mwakalinga</strong><small>Administrator</small></div></div>
-                <button type="button" data-prototype="Account settings">Account settings</button>
-                <button type="button" data-prototype="Logout">Log out <span class="prototype-tag">Prototype</span></button>
+                <div class="profile-menu-heading"><span class="avatar">AD</span><div><strong>Administrator</strong><small>SHEMS admin</small></div></div>
+                <button type="button" data-api-settings>Workspace settings</button>
+                <button type="button" data-api-logout>Log out</button>
               </section>
             </div>
           </div>
@@ -81,8 +80,8 @@
 
         <main class="dashboard-content" id="dashboard-view">
           <div class="welcome-row">
-            <div><h2>Good morning, James <span aria-hidden="true">☀️</span></h2><p>Here’s what’s happening across your social halls today.</p></div>
-            <div class="demo-badge"><span></span> Sample data · Demo environment</div>
+            <div><h2>Welcome back <span aria-hidden="true">☀️</span></h2><p>Here’s what’s happening across your social halls today.</p></div>
+            <div class="demo-badge"><span></span> Live API data</div>
           </div>
 
           <section class="filter-bar" aria-label="Dashboard filters">
@@ -116,15 +115,15 @@
           <section class="content-grid analytics-grid">
             <article class="card revenue-card">
               <div class="card-header">
-                <div><div class="eyebrow">FINANCIAL OVERVIEW</div><h2>Revenue analytics</h2><p>Monthly revenue · TZS · Sample data</p></div>
+                <div><div class="eyebrow">FINANCIAL OVERVIEW</div><h2>Revenue analytics</h2><p>Recorded payment ledger · TZS</p></div>
                 <label class="select-wrap"><span class="sr-only">Revenue reporting period</span><select id="revenue-period"><option>This Month</option><option>Last Month</option><option>Last 6 Months</option><option>This Year</option><option>Custom Range</option></select></label>
               </div>
-              <div class="revenue-summary"><strong id="revenue-total">TZS 0</strong><span class="trend-positive"><span aria-hidden="true">↗</span> Sample revenue</span></div>
-              <div class="chart-wrap"><svg id="revenue-chart" viewBox="0 0 760 240" role="img" aria-label="Sample monthly revenue chart" preserveAspectRatio="none"></svg></div>
-              <div class="chart-legend"><span><i></i>Revenue received</span><small>Illustrative figures only</small></div>
+              <div class="revenue-summary"><strong id="revenue-total">TZS 0</strong><span class="trend-positive">Ledger total</span></div>
+              <div class="chart-wrap"><svg id="revenue-chart" viewBox="0 0 760 240" role="img" aria-label="Monthly recorded payments chart" preserveAspectRatio="none"></svg></div>
+              <div class="chart-legend"><span><i></i>Payments recorded</span><small>No payment gateway connected</small></div>
             </article>
             <article class="card activity-card">
-              <div class="card-header"><div><div class="eyebrow">LATEST UPDATES</div><h2>Recent activity</h2><p>Latest system events</p></div><button class="icon-button subtle-button" type="button" aria-label="More activity options" data-prototype="Activity options"><span data-icon="more"></span></button></div>
+              <div class="card-header"><div><div class="eyebrow">LATEST UPDATES</div><h2>Recent activity</h2><p>Latest reservations and payments</p></div></div>
               <div class="activity-list" id="activity-list"></div>
               <button class="activity-footer" type="button" data-page="Reports &amp; Analytics">View activity log <span aria-hidden="true">→</span></button>
             </article>
@@ -158,10 +157,10 @@
               <button type="button" data-quick-action="Generate Report"><span class="quick-icon amber-bg" data-icon="file-chart"></span><span><strong>Generate Report</strong><small>Prepare a summary</small></span><span class="quick-arrow">→</span></button>
             </div>
           </section>
-          <footer class="page-footer"><span>© 2025 SHEMS · Social Hall Event Management System</span><span>Administration dashboard <i></i> Demo version 1.0</span></footer>
+          <footer class="page-footer"><span>© 2025 SHEMS · Social Hall Event Management System</span><span>Administration dashboard <i></i> Live workspace</span></footer>
         </main>
         <main class="placeholder-view" id="placeholder-view" hidden>
-          <div class="placeholder-card"><span class="placeholder-icon" data-icon="layout"></span><div class="eyebrow">PROTOTYPE PLACEHOLDER</div><h2 id="placeholder-title"></h2><p>This section is represented as a navigation placeholder in the dashboard prototype. No records or backend actions are connected.</p><button class="primary-button" type="button" data-page="Dashboard">Return to dashboard</button></div>
+          <div class="placeholder-card"><span class="placeholder-icon" data-icon="layout"></span><div class="eyebrow">PAGE UNAVAILABLE</div><h2 id="placeholder-title"></h2><p>This page is not available in the current workspace.</p><button class="primary-button" type="button" data-page="Dashboard">Return to dashboard</button></div>
         </main>
       </div>
     </div>

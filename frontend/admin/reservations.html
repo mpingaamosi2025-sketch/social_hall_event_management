@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reservations | SHEMS</title>
+    <link rel="stylesheet" href="../css/variables.css?v=4">
+    <link rel="stylesheet" href="../css/global.css?v=4">
+    <link rel="stylesheet" href="../css/admin.css?v=4">
+    <link rel="stylesheet" href="../css/responsive.css?v=4">
+    <link rel="stylesheet" href="../css/halls.css?v=4">
+    <link rel="stylesheet" href="../css/reservations.css?v=4">
+    <script src="../js/admin/auth-gate.js"></script>
+    <script type="module" src="../js/admin/reservations.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="mobile-scrim" data-close-drawer hidden></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="./dashboard.html"><span class="brand-mark">S</span><span class="brand-copy"><strong>SHEMS</strong><small>Event management</small></span></a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="primary-nav">
+          <button class="nav-item" type="button" data-nav-page="Dashboard"><span class="nav-icon" data-icon="dashboard"></span><span class="nav-label">Dashboard</span></button>
+          <button class="nav-item" type="button" data-nav-page="Social Halls"><span class="nav-icon" data-icon="building"></span><span class="nav-label">Social Halls</span></button>
+          <button class="nav-item active" type="button" data-nav-page="Reservations" aria-current="page"><span class="nav-icon" data-icon="calendar"></span><span class="nav-label">Reservations</span></button>
+          <button class="nav-item" type="button" data-nav-page="Events Management"><span class="nav-icon" data-icon="sparkles"></span><span class="nav-label">Events Management</span></button>
+          <button class="nav-item" type="button" data-nav-page="Customers"><span class="nav-icon" data-icon="users"></span><span class="nav-label">Customers</span></button>
+          <button class="nav-item" type="button" data-nav-page="Payments &amp; Transactions"><span class="nav-icon" data-icon="wallet"></span><span class="nav-label">Payments &amp; Transactions</span></button>
+          <button class="nav-item" type="button" data-nav-page="Reports &amp; Analytics"><span class="nav-icon" data-icon="chart"></span><span class="nav-label">Reports &amp; Analytics</span></button>
+          <button class="nav-item" type="button" data-nav-page="Staff &amp; Users"><span class="nav-icon" data-icon="user-group"></span><span class="nav-label">Staff &amp; Users</span></button>
+        </nav>
+        <div class="nav-caption nav-caption-bottom">PREFERENCES</div>
+        <nav class="primary-nav"><button class="nav-item" type="button" data-nav-page="Settings"><span class="nav-icon" data-icon="settings"></span><span class="nav-label">Settings</span></button></nav>
+      </aside>
+      <div class="main-shell">
+        <header class="topbar">
+          <button class="icon-button sidebar-toggle" type="button" aria-label="Toggle navigation" data-toggle-sidebar><span data-icon="menu"></span></button>
+          <div class="page-heading"><h1>Reservations</h1><div class="breadcrumb"><a href="./dashboard.html">Workspace</a><span>/</span><strong>Reservations</strong></div></div>
+        </header>
+        <main class="reservations-content">
+          <header class="reservations-heading">
+            <div><div class="eyebrow">RESERVATION ADMINISTRATION</div><h2>Reservations</h2><p>Manage hall booking requests and confirmed schedules.</p></div>
+            <button class="add-hall-button" id="add-reservation-button" type="button"><span data-icon="calendar-plus"></span>Add Reservation</button>
+          </header>
+          <section class="reservation-summary" id="reservation-summary"></section>
+          <section class="reservation-toolbar" aria-label="Reservation search and filters">
+            <label class="toolbar-search"><span data-icon="search"></span><span class="sr-only">Search reservations</span><input id="reservation-search" type="search" placeholder="Search ID, customer or hall..."></label>
+            <label class="toolbar-control"><span>Status</span><select id="status-filter"><option value="all">All statuses</option><option>Pending</option><option>Confirmed</option><option>Rejected</option><option>Cancelled</option></select></label>
+            <label class="toolbar-control"><span>Hall</span><select id="hall-filter"><option value="all">All halls</option></select></label>
+            <label class="toolbar-control"><span>Event date</span><input id="date-filter" type="date"></label>
+            <label class="toolbar-control"><span>Sort</span><select id="sort-filter"><option value="date-desc">Newest event date</option><option value="date-asc">Oldest event date</option><option value="created-desc">Recently created</option><option value="customer">Customer A-Z</option></select></label>
+            <button class="clear-filter-button" id="clear-reservation-filters" type="button">Clear filters</button>
+          </section>
+          <div class="results-bar"><strong id="reservation-match-count">0 reservations</strong><span id="reservation-result-description">matching your filters</span></div>
+          <section class="reservation-table-card">
+            <div class="table-scroll">
+              <table class="reservation-table"><thead><tr><th>Reservation ID</th><th>Customer</th><th>Hall</th><th>Event Type</th><th>Event Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="reservation-table-body"></tbody></table>
+            </div>
+          </section>
+          <nav class="pagination" id="reservation-pagination" aria-label="Reservation pagination"></nav>
+        </main>
+      </div>
+    </div>
+    <dialog class="halls-dialog" id="reservation-dialog"><form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="Close dialog"><span data-icon="close"></span></button></form><div id="reservation-dialog-content"></div></dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </body>
+</html>

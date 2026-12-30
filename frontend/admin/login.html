@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102A43">
+    <meta name="description" content="Sign in to the SHEMS administration system">
+    <meta name="shems-api-base" content="http://localhost:8080/api">
+    <title>Sign in | SHEMS</title>
+    <link rel="stylesheet" href="../css/variables.css?v=4">
+    <link rel="stylesheet" href="../css/global.css?v=4">
+    <link rel="stylesheet" href="../css/auth.css?v=4">
+    <script type="module" src="../js/admin/login.js"></script>
+  </head>
+  <body class="auth-page">
+    <main class="auth-card">
+      <a class="auth-brand" href="./login.html" aria-label="SHEMS sign in">
+        <span class="auth-brand-mark" aria-hidden="true">S</span>
+        <span><strong>SHEMS</strong><small>Social Hall Event Management</small></span>
+      </a>
+      <p class="auth-eyebrow">ADMINISTRATION</p>
+      <h1>Sign in to your account</h1>
+      <p class="auth-intro">Use the administrator credentials configured for the SHEMS API.</p>
+      <form id="login-form" class="auth-form">
+        <p id="login-error" class="auth-error" role="alert" aria-live="polite"></p>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Sign in</button>
+      </form>
+      <p class="auth-security-note">Your sign-in is kept only for this browser tab.</p>
+    </main>
+  </body>
+</html>
